@@ -1,4 +1,4 @@
-#!/bin/sh
+#!/sw/bash/bin/sh
 #
 # Written by Pavel Roskin <proski@gnu.org>
 # (C) 2005 The Free Software Foundation.

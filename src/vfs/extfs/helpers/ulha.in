@@ -1,4 +1,4 @@
-#! /bin/sh
+#!/sw/bash/bin/sh
 
 #
 # LHa Virtual filesystem executive v0.1

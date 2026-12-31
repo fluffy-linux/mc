@@ -1,4 +1,4 @@
-#! /bin/sh
+#!/sw/bash/bin/sh
 #
 # Written by Pavel Machek
 # CDDB support by Adam Byrtek

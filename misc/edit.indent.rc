@@ -1,4 +1,4 @@
-#! /bin/sh
+#!/sw/bash/bin/sh
 # *** External Formatter (Indenter) for GNU Midnight Commander.
 # arguments:
 #    $1 - Name of the file being edited

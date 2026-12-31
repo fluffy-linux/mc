@@ -1,4 +1,4 @@
-#! /bin/sh
+#!/sw/bash/bin/sh
 #
 # Browse contents of an installed RPM package.
 # This filesystem works on the entries of the "rpms" filesystem.

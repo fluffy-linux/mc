@@ -1,4 +1,4 @@
-#! /bin/sh
+#!/sw/bash/bin/sh
 #                                                                     
 # Written by Viatcheslav Odintsov (2:5020/181)
 # (C) 2002 ARJ Software Russia.

@@ -1,4 +1,4 @@
-#! /bin/sh
+#!/sw/bash/bin/sh
 
 # Based on previous version of lslR
 # Modified by Tomas Novak <tnovak@ipex.cz>   April 2000

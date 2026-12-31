@@ -1,4 +1,4 @@
-#! /bin/sh
+#!/sw/bash/bin/sh
 #
 # Written by andrey joukov
 # (C) 1996 2:5020/337.13@fidonet.org

@@ -1,4 +1,4 @@
-#! /bin/sh
+#!/sw/bash/bin/sh
 
 # Download and build glib 2.x statically with all dependencies and then
 # compile GNU Midnight Commander against it.

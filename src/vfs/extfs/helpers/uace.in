@@ -1,4 +1,4 @@
-#! /bin/sh
+#!/sw/bash/bin/sh
 
 #
 # ACE Virtual filesystem executive v0.1

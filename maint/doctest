@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/sw/bash/bin/bash
 
 # Midnight Commander - check the documentation for compatibility with groff and nroff.
 #

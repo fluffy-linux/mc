@@ -1,4 +1,4 @@
-#! /bin/sh
+#!/sw/bash/bin/sh
 # VFS-wrapper for RPM (and src.rpm) files
 #
 # Copyright (C) 1996-2004,2009

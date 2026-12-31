@@ -1,4 +1,4 @@
-#!/usr/bin/perl
+#!/sw/perl/bin/perl
 
 # Copyright (c) 2003, Pavel Roskin
 # The Midnight Commander is free software: you can redistribute it

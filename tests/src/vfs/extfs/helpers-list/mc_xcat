@@ -1,4 +1,4 @@
-#!/bin/sh
+#!/sw/bash/bin/sh
 
 #
 # This program is intended to be identical to 'cat' with the exception that

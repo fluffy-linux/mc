@@ -1,4 +1,4 @@
-#! /bin/sh
+#!/sw/bash/bin/sh
 #
 # extfs support for p7zip
 # Written by Pavel Roskin <proski@gnu.org>

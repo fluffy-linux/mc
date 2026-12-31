@@ -1,4 +1,4 @@
-#! /bin/sh
+#!/sw/bash/bin/sh
 #
 # Written by Marco Ciampa 2000
 # (a simple cut & paste from rpm vfs)

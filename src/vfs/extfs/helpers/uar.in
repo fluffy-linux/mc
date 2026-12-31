@@ -1,4 +1,4 @@
-#!/bin/sh
+#!/sw/bash/bin/sh
 #
 # Written by    Alex Kuchma <ask@bcs.zp.ua>
 #               Alex Tkachenko <alex@bcs.zp.ua>

@@ -1,4 +1,4 @@
-#! /bin/sh
+#!/sw/bash/bin/sh
 # Midnight Commander - ISO9660 VFS for MC
 # based on lslR by Tomas Novak <tnovak@ipex.cz>   April 2000
 #
