@@ -33,6 +33,7 @@
 #include <stdio.h>
 #include <string.h>
 #ifdef ENABLE_EXT2FS_ATTR
+#include <dlfcn.h>
 #include <e2p/e2p.h>            /* fgetflags(), fsetflags() */
 #endif
 
@@ -191,13 +192,50 @@ local_chown (const vfs_path_t *vpath, uid_t owner, gid_t group)
 
 #ifdef ENABLE_EXT2FS_ATTR
 
+/* https://uapi-group.org/specifications/specs/elf_dlopen_metadata/ */
+#define E2P_NOTE                                                                                  \
+    "[{\"feature\":\"chattr\",\"description\":\"Show and change a file's attributes\","          \
+    "\"priority\":\"recommended\",\"soname\":[\"libe2p.so.2\"]}]"
+static const struct
+{
+    unsigned int namesz, descsz, type;
+    char vendor[4];
+    char json[sizeof (E2P_NOTE)];
+} e2p_note __attribute__ ((used, aligned (4), section (".note.dlopen"))) = {
+    4, sizeof (E2P_NOTE), 0x407c0c0a, "FDO", E2P_NOTE
+};
+
+/* A function of libe2p, which is opened when attributes are first asked for.
+ * Without it: NULL, and errno says so. */
+static gpointer
+local_e2p_function (const char *name)
+{
+    static void *lib = NULL;
+
+    if (lib == NULL)
+        lib = dlopen ("libe2p.so.2", RTLD_NOW);
+    if (lib == NULL)
+    {
+        errno = ELIBACC;
+        return NULL;
+    }
+    return dlsym (lib, name);
+}
+
+/* --------------------------------------------------------------------------------------------- */
+
 static int
 local_fgetflags (const vfs_path_t *vpath, unsigned long *flags)
 {
+    __typeof__ (fgetflags) *e2p_fgetflags;
     const char *path;
 
+    *(void **) &e2p_fgetflags = local_e2p_function ("fgetflags");
+    if (e2p_fgetflags == NULL)
+        return (-1);
+
     path = vfs_path_get_last_path_str (vpath);
-    return fgetflags (path, flags);
+    return e2p_fgetflags (path, flags);
 }
 
 /* --------------------------------------------------------------------------------------------- */
@@ -205,10 +243,15 @@ local_fgetflags (const vfs_path_t *vpath, unsigned long *flags)
 static int
 local_fsetflags (const vfs_path_t *vpath, unsigned long flags)
 {
+    __typeof__ (fsetflags) *e2p_fsetflags;
     const char *path;
 
+    *(void **) &e2p_fsetflags = local_e2p_function ("fsetflags");
+    if (e2p_fsetflags == NULL)
+        return (-1);
+
     path = vfs_path_get_last_path_str (vpath);
-    return fsetflags (path, flags);
+    return e2p_fsetflags (path, flags);
 }
 
 #endif /* ENABLE_EXT2FS_ATTR */
