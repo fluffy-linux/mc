@@ -11,24 +11,7 @@ my %month = ('jan' => '01', 'feb' => '02', 'mar' => '03',
              'jul' => '07', 'aug' => '08', 'sep' => '09',
              'oct' => '10', 'nov' => '11', 'dec' => '12');
 
-my @PATHS = ('/usr/bin/gplib', '/usr/local/bin/gplib');
-
-my $gplib = '';
-
-foreach my $i (@PATHS)
-{
-    if (-x $i)
-    {
-        $gplib = $i;
-        last;
-    }
-}
-
-if ($gplib eq '')
-{
-    print STDERR "\a\t$0 : Gplib not found!\n";
-    exit(1);
-}
+my $gplib = 'gplib';
 
 my $cmd = shift;
 my $archive = shift;
