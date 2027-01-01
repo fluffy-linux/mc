@@ -489,14 +489,6 @@ exec_extension (WPanel *panel, void *target, const vfs_path_t *filename_vpath,
     fputs (shell_string->str, cmd_file);
     g_string_free (shell_string, TRUE);
 
-    /*
-     * Make the script remove itself when it finishes.
-     * Don't do it for the viewer - it may need to rerun the script,
-     * so we clean up after calling view().
-     */
-    if (!run_view)
-        fprintf (cmd_file, "\n/bin/rm -f %s\n", vfs_path_as_str (script_vpath));
-
     fclose (cmd_file);
 
     if ((run_view && !written_nonspace) || is_cd)
