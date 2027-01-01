@@ -95,7 +95,7 @@ data_files_to_distribute = \
 EXTRA_DIST = mc_xcat test_all $(data_files_to_distribute)
 
 run:
-	@echo '#!/bin/sh' > $@
+	@echo '#!$(SHELL)' > $@
 	@echo >> $@
 	@echo '# This script is an easy way to launch the "test_all" script' >> $@
 	@echo '# with all the required arguments.' >> $@
