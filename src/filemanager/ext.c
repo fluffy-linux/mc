@@ -33,6 +33,7 @@
 
 #include <ctype.h>
 #include <errno.h>
+#include <paths.h>
 #include <stdlib.h>
 #include <stdio.h>
 #include <string.h>
@@ -476,7 +477,7 @@ exec_extension (WPanel *panel, void *target, const vfs_path_t *filename_vpath,
     }
 
     cmd_file = fdopen (cmd_file_fd, "w");
-    fputs ("#! /bin/sh\n\n", cmd_file);
+    fputs ("#! " _PATH_BSHELL "\n\n", cmd_file);
 
     export_variables = exec_get_export_variables (filename_vpath);
     if (export_variables != NULL)
@@ -508,7 +509,7 @@ exec_extension (WPanel *panel, void *target, const vfs_path_t *filename_vpath,
         /* Set executable flag on the command file ... */
         mc_chmod (script_vpath, S_IRWXU);
         /* ... but don't rely on it - run /bin/sh explicitly */
-        cmd = g_strconcat ("/bin/sh ", vfs_path_as_str (script_vpath), (char *) NULL);
+        cmd = g_strconcat (_PATH_BSHELL " ", vfs_path_as_str (script_vpath), (char *) NULL);
     }
 
     if (run_view)

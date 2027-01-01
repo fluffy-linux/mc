@@ -29,6 +29,7 @@
 
 #include <config.h>
 
+#include <paths.h>
 #include <pwd.h>                /* for username in xterm title */
 #include <stdarg.h>
 #include <stdio.h>
@@ -97,7 +98,7 @@ mc_shell_get_installed_in_system (void)
      */
     else
         /* Fallback and last resort: system default shell */
-        mc_shell->path = g_strdup ("/bin/sh");
+        mc_shell->path = g_strdup (_PATH_BSHELL);
 
     return mc_shell;
 }

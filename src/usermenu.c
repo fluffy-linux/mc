@@ -32,6 +32,7 @@
 
 #include <ctype.h>
 #include <errno.h>
+#include <paths.h>
 #include <stdlib.h>
 #include <stdio.h>
 #include <string.h>
@@ -477,7 +478,7 @@ execute_menu_command (const Widget *edit_widget, const char *commands, gboolean 
     }
 
     cmd_file = fdopen (cmd_file_fd, "w");
-    fputs ("#! /bin/sh\n", cmd_file);
+    fputs ("#! " _PATH_BSHELL "\n", cmd_file);
     commands++;
 
     for (col = 0; *commands != '\0'; commands++)
@@ -579,7 +580,7 @@ execute_menu_command (const Widget *edit_widget, const char *commands, gboolean 
     mc_chmod (file_name_vpath, S_IRWXU);
 
     /* Execute the command indirectly to allow execution even on no-exec filesystems. */
-    cmd = g_strconcat ("/bin/sh ", vfs_path_as_str (file_name_vpath), (char *) NULL);
+    cmd = g_strconcat (_PATH_BSHELL " ", vfs_path_as_str (file_name_vpath), (char *) NULL);
 
     if (run_view)
     {
