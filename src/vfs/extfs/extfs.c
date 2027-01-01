@@ -48,6 +48,7 @@
 #include <unistd.h>
 #include <signal.h>
 #include <errno.h>
+#include <glob.h>
 #include <sys/wait.h>
 
 #include "lib/global.h"
@@ -1649,14 +1650,20 @@ extfs_get_plugins (const char *where, gboolean silent)
 static int
 extfs_init (struct vfs_class *me)
 {
-    gboolean d1, d2;
+    gboolean d1, d2 = FALSE;
+    glob_t g;
 
     (void) me;
 
     /* 1st: scan user directory */
     d1 = extfs_get_plugins (mc_config_get_data_path (), TRUE);  /* silent about user dir */
     /* 2nd: scan system dir */
-    d2 = extfs_get_plugins (LIBEXECDIR, d1);
+    if (glob (EXTFS_DIRS, GLOB_PATHS, NULL, &g) == 0)
+    {
+        for (size_t i = 0; i < g.gl_pathc; i++)
+            d2 = extfs_get_plugins (g.gl_pathv[i], TRUE) || d2;
+        globfree (&g);
+    }
 
     return (d1 || d2 ? 1 : 0);
 }

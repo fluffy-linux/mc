@@ -38,6 +38,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <dirent.h>
+#include <glob.h>
 #include <sys/types.h>
 #include <sys/stat.h>
 #include <pwd.h>
@@ -581,7 +582,14 @@ command_completion_function (const char *text, int state, input_complete_t flags
 
             if (path == NULL)
             {
-                path = g_strdup (getenv ("PATH"));
+                glob_t g;
+
+                /* The directories there are: of a component "*", every package's. */
+                if (getenv ("PATH") != NULL && glob (getenv ("PATH"), GLOB_PATHS, NULL, &g) == 0)
+                {
+                    path = g_strjoinv (":", g.gl_pathv);
+                    globfree (&g);
+                }
                 if (path != NULL)
                 {
                     p = path;
