@@ -35,6 +35,7 @@
 #include <config.h>
 
 #include <ctype.h>
+#include <glob.h>
 #include <stddef.h>             /* ptrdiff_t */
 #include <limits.h>
 #include <stdarg.h>
@@ -78,6 +79,27 @@
 
 /* --------------------------------------------------------------------------------------------- */
 /*** file scope functions ************************************************************************/
+/* --------------------------------------------------------------------------------------------- */
+
+/* LANG's translation of FILENAME, in whichever package has it, or NULL.  */
+
+static char *
+find_translation (const char *lang, const char *filename)
+{
+    char *pattern, *found = NULL;
+    glob_t g;
+
+    pattern = g_build_filename (TRANSLATIONS, lang, PACKAGE, filename, (char *) NULL);
+    if (glob (pattern, GLOB_PATHS, NULL, &g) == 0)
+    {
+        found = g_strdup (g.gl_pathv[0]);
+        globfree (&g);
+    }
+    g_free (pattern);
+
+    return found;
+}
+
 /* --------------------------------------------------------------------------------------------- */
 
 #ifndef HAVE_CHARSET
@@ -608,33 +630,26 @@ char *
 load_mc_home_file (const char *from, const char *filename, char **allocated_filename,
                    size_t *length)
 {
-    char *hintfile_base, *hintfile;
+    char *hintfile;
     char *lang;
     char *data;
 
-    hintfile_base = g_build_filename (from, filename, (char *) NULL);
     lang = guess_message_value ();
 
-    hintfile = g_strconcat (hintfile_base, ".", lang, (char *) NULL);
-    if (!g_file_get_contents (hintfile, &data, length, NULL))
+    hintfile = find_translation (lang, filename);
+    if (hintfile == NULL)
     {
         /* Fall back to the two-letter language code */
         if (lang[0] != '\0' && lang[1] != '\0')
             lang[2] = '\0';
-        g_free (hintfile);
-        hintfile = g_strconcat (hintfile_base, ".", lang, (char *) NULL);
-        if (!g_file_get_contents (hintfile, &data, length, NULL))
-        {
-            g_free (hintfile);
-            hintfile = hintfile_base;
-            g_file_get_contents (hintfile_base, &data, length, NULL);
-        }
+        hintfile = find_translation (lang, filename);
     }
+    if (hintfile == NULL)
+        hintfile = g_build_filename (from, filename, (char *) NULL);
 
     g_free (lang);
 
-    if (hintfile != hintfile_base)
-        g_free (hintfile_base);
+    g_file_get_contents (hintfile, &data, length, NULL);
 
     if (allocated_filename != NULL)
         *allocated_filename = hintfile;

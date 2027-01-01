@@ -58,7 +58,11 @@ endif
 EXTRA_DIST = \
 	stdckdint.in.h
 
-AM_CPPFLAGS = $(GLIB_CFLAGS) -I$(top_srcdir)
+# Where the translations of the help and the hints are, LANGUAGE/mc/help/mc.hlp:
+# a path in which a component "*" stands for every package.
+translations = $(localedir)
+
+AM_CPPFLAGS = -DTRANSLATIONS=\""$(translations)"\" $(GLIB_CFLAGS) -I$(top_srcdir)
 
 libmc_la_LIBADD = \
 	event/libmcevent.la \
